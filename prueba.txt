@@ -1,0 +1,3 @@
+Grupo 1
+Circulo 10 20 5
+Elipse 0 0 3 4
