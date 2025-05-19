@@ -78,11 +78,9 @@ public class ServicioMom extends Servicio {
             for (Channel c : channels) {
                 if (name.equals(c.name)) {
                     Integer index = c.users.getOrDefault(user, 0);
-                    // Esperar hasta que haya mensajes en el canal
                     if (dontWait == 0) {
                         while (index >= c.messages.size()) {
                             try {
-                                // Esperar hasta que otro cliente escriba un mensaje
                                 lock.wait();
                             } catch (InterruptedException e) {
                                 Thread.currentThread().interrupt();
